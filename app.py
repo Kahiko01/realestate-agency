@@ -1,21 +1,31 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, jsonify
+from flask_cors import CORS # Add this
 
 app = Flask(__name__)
+CORS(app) # Enable this for all routes
 
 # This simulates a Database of homes
-listings = [
-    {"id": 1, "name": "Cozy Bungalow", "price": "$350,000", "specs": "3 Beds | 2 Baths"},
-    {"id": 2, "name": "Suburban Family Home", "price": "$480,000", "specs": "4 Beds | 3 Baths"},
-    {"id": 3, "name": "Downtown Apartment", "price": "$250,000", "specs": "2 Beds | 1 Bath"}
+llistings = [
+    {
+        "id": 1, 
+        "name": "The Azure Villa", 
+        "price": "$8,500,000", 
+        "specs": "6 Beds | 8 Baths",
+        "img": "https://images.unsplash.com"
+    },
+    {
+        "id": 2, 
+        "name": "Ivory Ridge Mansion", 
+        "price": "$12,000,000", 
+        "specs": "8 Beds | 10 Baths",
+        "img": "https://images.unsplash.com"
+    },
+    {
+        "id": 3, 
+        "name": "Marble Arch Estate", 
+        "price": "$5,750,000", 
+        "specs": "5 Beds | 5 Baths",
+        "img": "https://images.unsplash.com"
+    }
 ]
 
-@app.route('/')
-def home():
-    return "Backend is running! Visit /api/listings to see the data."
-
-@app.route('/api/listings')
-def get_listings():
-    return jsonify(listings)
-
-if __name__ == '__main__':
-    app.run(debug=True)

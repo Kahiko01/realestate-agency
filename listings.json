@@ -1,0 +1,7 @@
+import json
+
+@app.route('/api/listings')
+def get_listings():
+    with open('listings.json', 'r') as f:
+        data = json.load(f)
+    return jsonify(data)

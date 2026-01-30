@@ -23,3 +23,40 @@ if(contactForm) {
         contactForm.reset(); // Clears the form
     });
 }
+async function fetchListings() {
+    try {
+        const response = await fetch('http://127.0.0.1');
+        const data = await response.json();
+        console.log("Luxury Data Received:", data);
+        
+        // This is where we would inject the data into the HTML
+    } catch (error) {
+        console.error("Connection to backend failed:", error);
+    }
+}
+
+async function fetchListings() {
+    const response = await fetch('http://127.0.0.1');
+    const data = await response.json();
+    const container = document.getElementById('listings');
+
+    container.innerHTML = ''; // Clear loading text
+
+    data.forEach(house => {
+        container.innerHTML += `
+            <div class="property-card">
+               // Inside your data.forEach loop, change the image div to this:
+<div class="property-image" style="background-image: url('${house.img}')"></div>
+
+                <div class="property-info">
+                    <p class="price">${house.price}</p>
+                    <h3>${house.name}</h3>
+                    <p class="details">${house.specs}</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+        `;
+    });
+}
+fetchListings();
+
