@@ -14,3 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+const contactForm = document.getElementById('contact-form');
+
+if(contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Stops the page from refreshing
+        alert("Thank you for reaching out to Elite Estates. Our luxury concierge will contact you shortly.");
+        contactForm.reset(); // Clears the form
+    });
+}
