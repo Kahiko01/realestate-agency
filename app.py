@@ -1,11 +1,11 @@
 from flask import Flask, jsonify
-from flask_cors import CORS # Add this
+from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app) # Enable this for all routes
+CORS(app)
 
-# This simulates a Database of homes
-llistings = [
+# Fixed the typo to 'listings'
+listings = [
     {
         "id": 1, 
         "name": "The Azure Villa", 
@@ -29,3 +29,14 @@ llistings = [
     }
 ]
 
+@app.route('/')
+def home():
+    return "Luxury API is online. Go to /api/listings"
+
+@app.route('/api/listings')
+def get_listings():
+    return jsonify(listings)
+
+# THIS IS THE MISSING PART THAT KEEPS THE TERMINAL ALIVE
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
